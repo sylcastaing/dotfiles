@@ -22,13 +22,21 @@ local clock = sbar.add("item", "clock", {
 	update_freq = 10,
 })
 
+local last_time
+
 clock:subscribe({ "forced", "routine", "system_woke" }, function()
+	local time = os.date("%H:%M")
+	if time == last_time then
+		return
+	end
+	last_time = time
+
 	clock:set({
 		icon = {
 			string = os.date("%a %b %d"),
 		},
 		label = {
-			string = os.date("%H:%M"),
+			string = time,
 		},
 	})
 end)

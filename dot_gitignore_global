@@ -6,3 +6,5 @@ node_modules
 # yalc
 .yalc
 yalc.lock
+
+**/.claude/settings.local.json

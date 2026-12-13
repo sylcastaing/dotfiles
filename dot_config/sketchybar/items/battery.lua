@@ -20,40 +20,44 @@ local battery = sbar.add("item", "items.battery", {
 			size = 16,
 		},
 	},
-	update_freq = 120,
 })
 
-battery:subscribe({ "routine", "power_source_change", "system_woke" }, function()
-	sbar.exec("pmset -g batt", function(batt_info)
-		local icon = ""
-		local label = ""
-		local charging = batt_info:find("AC Power") and true or false
+local last_icon, last_label
 
-		local _, _, charge = batt_info:find("(%d+)%%")
-		if charge then
-			charge = tonumber(charge)
-			label = charge .. "%"
-			icon = charging and "󰂄"
-				or charge >= 90 and "󰂂"
-				or charge >= 80 and "󰂁"
-				or charge >= 70 and "󰂀"
-				or charge >= 60 and "󰁿"
-				or charge >= 50 and "󰁾"
-				or charge >= 40 and "󰁽"
-				or charge >= 30 and "󰁼"
-				or charge >= 20 and "󰁻"
-				or "󰁺"
-		end
+-- Fed by stats_provider (started in graphs.lua with --battery percentage state).
+battery:subscribe({ "system_stats" }, function(env)
+	local charge = tonumber((env.BATTERY_PERCENTAGE or ""):match("(%d+)"))
+	if not charge then
+		return
+	end
 
+	local charging = env.BATTERY_STATE ~= "discharging"
+	local label = charge .. "%"
+	local icon = charging and "󰂄"
+		or charge >= 90 and "󰂂"
+		or charge >= 80 and "󰂁"
+		or charge >= 70 and "󰂀"
+		or charge >= 60 and "󰁿"
+		or charge >= 50 and "󰁾"
+		or charge >= 40 and "󰁽"
+		or charge >= 30 and "󰁼"
+		or charge >= 20 and "󰁻"
+		or "󰁺"
+
+	if icon ~= last_icon then
+		last_icon = icon
 		battery:set({
 			icon = {
 				string = icon,
 			},
 		})
+	end
+	if label ~= last_label then
+		last_label = label
 		battery_percentage:set({
 			label = {
 				string = label,
 			},
 		})
-	end)
+	end
 end)

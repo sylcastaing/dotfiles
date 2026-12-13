@@ -3,13 +3,11 @@ end
 
 # envs
 set -gx EDITOR nvim
-set -gx VOLTA_HOME $HOME/.volta
 set -gx GPG_TTY $(tty)
 set -gx XDG_CONFIG_HOME $HOME/.config
 
 # paths
 fish_add_path -p $HOME/.local/bin
-fish_add_path -p $VOLTA_HOME/bin
 fish_add_path -p $HOME/.lmstudio/bin
 
 {{ if eq .chezmoi.os "darwin" }}
@@ -34,6 +32,9 @@ zoxide init fish | source
 
 # starship
 starship init fish | source
+
+# mise
+mise activate fish | source
 
 # gpg
 gpgconf --launch gpg-agent

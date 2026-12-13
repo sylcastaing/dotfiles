@@ -207,9 +207,9 @@ nmap <leader>ub <Action>(QuickChangeScheme)
 " Toggle Inlay Hints
 nmap <leader>uh <Action>(ToggleInlayHintsGloballyAction)
 " Lazygit (Root Dir)
-nmap <leader>gg <Action>(ActivateCommitToolWindow)
+nmap <leader>gg <Action>(LazyGit.Open)
 " Lazygit (cwd)
-nmap <leader>gG <Action>(ActivateCommitToolWindow)
+nmap <leader>gG <Action>(LazyGit.Open)
 " Git Blame Line
 nmap <leader>gb <Action>(Annotate)
 " Git Browse
@@ -292,7 +292,7 @@ nmap <leader>cC :echo 'There is no equivalent mapping for Refresh & Display Code
 nmap <leader>cR <Action>(RenameFile)
 if is_ide_rider | nmap <leader>cR <Action>(RiderRenameFile) | endif
 " Rename
-nmap <leader>cr <Action>(RenameElement)
+nmap <leader>cr <Action>(RenameElement)<esc>:nohlsearch<CR>
 " Source Action
 nmap <leader>cA <Action>(ShowIntentionActions)
 " Next Reference

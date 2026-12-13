@@ -20,7 +20,6 @@ local volume = sbar.add("item", "items.volume", {
 			size = 16,
 		},
 	},
-	update_freq = 120,
 })
 
 volume:subscribe({ "volume_change" }, function(envs)
@@ -28,7 +27,7 @@ volume:subscribe({ "volume_change" }, function(envs)
 	local icon = value == 0 and "󰖁" or value < 30 and "󰕿" or value < 70 and "󰖀" or "󰕾"
 
 	volume:set({
-		label = {
+		icon = {
 			string = icon,
 		},
 	})
