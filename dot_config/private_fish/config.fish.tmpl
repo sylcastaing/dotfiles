@@ -38,3 +38,8 @@ mise activate fish | source
 
 # gpg
 gpgconf --launch gpg-agent
+
+# Local overrides (not synced)
+if test -f ~/.config/fish/local.fish
+    source ~/.config/fish/local.fish
+end

@@ -1,4 +1,6 @@
 README.md
 
-./dot_config/nvim/lazy-lock.json
+.config/nvim/lazy-lock.json
+
+.config/fish/local.fish
 
