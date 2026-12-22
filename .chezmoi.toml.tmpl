@@ -1,0 +1,25 @@
+{{- $type := promptChoiceOnce . "type" "Machine type" (list "work" "personal") "work" -}}
+{{- $personalEmail := promptStringOnce . "git.personal.email" "Personal git email" -}}
+{{- $personalSigningKey := promptStringOnce . "git.personal.signingkey" "Personal GPG signing key" -}}
+{{- $workDir := "" -}}
+{{- $workEmail := "" -}}
+{{- $workSigningKey := "" -}}
+{{- if eq $type "work" -}}
+{{-   $workDir = promptStringOnce . "git.work.dir" "Work repositories directory (e.g. ~/Dev/work/)" -}}
+{{-   $workEmail = promptStringOnce . "git.work.email" "Work git email" -}}
+{{-   $workSigningKey = promptStringOnce . "git.work.signingkey" "Work GPG signing key" -}}
+{{- end -}}
+
+[data]
+  type = {{ $type | quote }}
+
+  git.personal.email = {{ $personalEmail | quote }}
+  git.personal.signingkey = {{ $personalSigningKey | quote }}
+
+  git.work.dir = {{ $workDir | quote }}
+  git.work.email = {{ $workEmail | quote }}
+  git.work.signingkey = {{ $workSigningKey | quote }}
+
+# Scripts run before Homebrew's shellenv is loaded in the user's shell
+[scriptEnv]
+  PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
