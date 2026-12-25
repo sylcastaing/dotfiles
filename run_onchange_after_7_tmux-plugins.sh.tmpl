@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# tmux.conf hash: {{ include "dot_config/tmux/tmux.conf" | sha256sum }}
+
+set -e
+
+tpm_dir="$HOME/.tmux/plugins/tpm"
+
+if [ ! -d "$tpm_dir" ]; then
+  git clone --depth 1 https://github.com/tmux-plugins/tpm "$tpm_dir"
+fi
+
+"$tpm_dir/bin/install_plugins"

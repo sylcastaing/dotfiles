@@ -22,4 +22,6 @@
 
 # Scripts run before Homebrew's shellenv is loaded in the user's shell
 [scriptEnv]
+  # Same as config.fish, so brew reads the same tap trust store
+  XDG_CONFIG_HOME = {{ joinPath .chezmoi.homeDir ".config" | quote }}
   PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"

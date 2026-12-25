@@ -1,56 +1,9 @@
 #!/bin/sh
 
 {{ if eq .chezmoi.os "darwin" -}}
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-brew install \
-  bat \
-  btop \
-  chezmoi \
-  colima \
-  docker \
-  docker-buildx \
-  docker-clean \
-  docker-completion \
-  docker-compose \
-  docker-credential-helper \
-  fd \
-  fish \
-  fzf \
-  gettext \
-  git \
-  git-delta \
-  gnupg \
-  lsd \
-  mise \
-  mkcert \
-  neovim \
-  pinentry-mac \
-  starship \
-  usage \
-  yazi \
-  zoxide
-
-brew install --cask \
-  arc \
-  font-jetbrains-mono-nerd-font \
-  google-chrome \
-  jetbrains-toolbox \
-  kitty \
-  logi-options+ \
-  notion \
-  postman \
-  raycast \
-  rectangle \
-  spotify \
-  todoist-app
-
-{{ if eq .type "work" }}
-brew install --cask \
-  microsoft-outlook \
-  microsoft-teams \
-  slack
-{{ end }}
-
+brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
 {{ end -}}

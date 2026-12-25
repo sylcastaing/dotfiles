@@ -1,7 +1,7 @@
 return {
 	fonts = {
 		text = "SF Pro",
-		icons = "JetBrainsMono Nerd Front",
+		icons = "JetBrainsMono Nerd Font",
 		app_icons = "sketchybar-app-font",
 	},
 	colors = {
