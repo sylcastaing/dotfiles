@@ -1,0 +1,89 @@
+#!/bin/bash
+
+{{ if eq .chezmoi.os "darwin" -}}
+set -euo pipefail
+
+# Appearance
+defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
+defaults write NSGlobalDomain AppleAccentColor -int -1 # graphite
+defaults write NSGlobalDomain AppleAquaColorVariant -int 6
+defaults write NSGlobalDomain AppleHighlightColor -string "0.847059 0.847059 0.862745 Graphite"
+
+# Menu bar: always hidden, sketchybar replaces it
+defaults write NSGlobalDomain _HIHideMenuBar -bool true
+defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool false
+defaults write com.apple.controlcenter AutoHideMenuBarOption -int 0
+
+# Keyboard: holding a key repeats it instead of showing the accents
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+defaults write com.apple.HIToolbox AppleFnUsageType -int 2 # emoji picker
+defaults write com.apple.HIToolbox AppleEnabledInputSources -array \
+  '<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>15000</integer><key>KeyboardLayout Name</key><string>USInternational-PC</string></dict>' \
+  '<dict><key>Bundle ID</key><string>com.apple.CharacterPaletteIM</string><key>InputSourceKind</key><string>Non Keyboard Input Method</string></dict>'
+
+# Caps Lock acts as Escape (0x700000039 to 0x700000029). macOS stores it per keyboard, as vendor-product:
+# 0-0 is the built-in one, the others are the external keyboards already set up
+for keyboard in 0-0 2007-0 6645-4136; do
+  defaults -currentHost write NSGlobalDomain "com.apple.keyboard.modifiermapping.$keyboard-0" -array \
+    '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771113</integer></dict>'
+done
+
+# Shortcuts turned off:
+#   15-26    zoom, contrast and other accessibility shortcuts
+#   32 33    Mission Control, application windows
+#   64 65    Spotlight (Raycast takes cmd+space)
+#   79 81    previous and next space
+#   118 119  switch to desktop 1 and 2
+#   164      dictation
+for id in 15 16 17 18 19 20 21 22 23 24 25 26 32 33 64 65 79 81 118 119 164; do
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" '<dict><key>enabled</key><false/></dict>'
+done
+
+# Mouse and trackpad
+defaults write NSGlobalDomain com.apple.mouse.scaling -float 2
+defaults write NSGlobalDomain com.apple.scrollwheel.scaling -float 0.3125
+defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool false
+
+# Sound: no interface sound effects
+defaults write NSGlobalDomain com.apple.sound.uiaudio.enabled -int 0
+
+# Dock
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock tilesize -float 25
+defaults write com.apple.dock magnification -bool false
+defaults write com.apple.dock launchanim -bool false
+defaults write com.apple.dock minimize-to-application -bool true
+
+dock_app() {
+  printf '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>%s</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>' "$1"
+}
+defaults write com.apple.dock persistent-apps -array \
+  "$(dock_app /System/Applications/Apps.app)" \
+  "$(dock_app '/System/Applications/System Settings.app')" \
+  "$(dock_app '/System/Applications/Utilities/Activity Monitor.app')" \
+  "$(dock_app /Applications/Firefox.app)" \
+  "$(dock_app /Applications/Ghostty.app)"
+
+# Spaces and windows, as AeroSpace expects them
+defaults write com.apple.dock mru-spaces -bool false
+defaults write com.apple.dock expose-group-apps -bool true
+defaults write com.apple.spaces spans-displays -bool false
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTilingOptionAccelerator -bool false
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
+# Finder: list view
+defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
+
+# Screenshots go to the clipboard, recordings to a file
+defaults write com.apple.screencapture target -string clipboard
+defaults write com.apple.screencapture target-screenshot -string clipboard
+defaults write com.apple.screencapture target-screenrecording -string file
+
+for app in Dock Finder SystemUIServer ControlCenter; do
+  killall "$app" >/dev/null 2>&1 || true
+done
+
+echo "macOS settings written. Log out and back in to apply all of them."
+{{ end -}}
