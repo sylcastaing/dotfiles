@@ -5,7 +5,7 @@ sbar.exec("killall stats_provider >/dev/null; stats_provider --cpu usage --memor
 local ram_label = sbar.add("item", "ram.label", {
 	position = "right",
 	padding_right = 10,
-	width = 40,
+	width = 28,
 	label = {
 		font = {
 			size = 10,
@@ -13,8 +13,9 @@ local ram_label = sbar.add("item", "ram.label", {
 	},
 })
 
-local ram = sbar.add("graph", "ram", 40, {
+local ram = sbar.add("graph", "ram", 28, {
 	position = "right",
+	padding_right = 10,
 	icon = {
 		string = ":ram:",
 		font = {
@@ -37,7 +38,7 @@ local ram = sbar.add("graph", "ram", 40, {
 local cpu_label = sbar.add("item", "cpu.label", {
 	position = "right",
 	padding_right = 10,
-	width = 40,
+	width = 28,
 	label = {
 		font = {
 			size = 10,
@@ -45,8 +46,9 @@ local cpu_label = sbar.add("item", "cpu.label", {
 	},
 })
 
-local cpu = sbar.add("graph", "cpu", 40, {
+local cpu = sbar.add("graph", "cpu", 28, {
 	position = "right",
+	padding_right = 10,
 	icon = {
 		string = ":cpu:",
 		font = {

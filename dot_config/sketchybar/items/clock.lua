@@ -33,7 +33,7 @@ clock:subscribe({ "forced", "routine", "system_woke" }, function()
 
 	clock:set({
 		icon = {
-			string = os.date("%a %b %d"),
+			string = os.date("%a %d"),
 		},
 		label = {
 			string = time,

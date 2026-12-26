@@ -42,9 +42,11 @@ brew "docker-credential-helper"
 brew "lua"
 brew "felixkratz/formulae/sketchybar", trusted: true, start_service: true
 brew "joncrangle/tap/sketchybar-system-stats", trusted: true
+brew "terminal-notifier"
 cask "nikitabobko/tap/aerospace", trusted: true
 
 # Fonts
+cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-sf-pro"
 cask "font-sketchybar-app-font"
