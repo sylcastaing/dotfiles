@@ -1,0 +1,18 @@
+#!/bin/sh
+# chezmoi passes the current config.json on stdin and writes back what this prints.
+# The keys below win; the others (auths, currentContext...) stay as docker and colima left them.
+set -e
+
+managed=$(cat <<'JSON'
+{
+  "credsStore": "osxkeychain",
+  "cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]
+}
+JSON
+)
+
+# --slurp: an absent file gives an empty stdin, hence an empty list
+merged=$(jq --tab --slurp --argjson managed "$managed" '(.[0] // {}) * $managed')
+
+# No final newline, like docker writes it: chezmoi would report a difference otherwise
+printf '%s' "$merged"
