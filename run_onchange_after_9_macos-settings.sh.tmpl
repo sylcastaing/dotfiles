@@ -81,6 +81,10 @@ defaults write com.apple.screencapture target -string clipboard
 defaults write com.apple.screencapture target-screenshot -string clipboard
 defaults write com.apple.screencapture target-screenrecording -string file
 
+# GPG: pinentry-mac never offers to save the passphrase in the keychain
+defaults write org.gpgtools.common DisableKeychain -bool true
+defaults write org.gpgtools.common UseKeychain -bool false
+
 for app in Dock Finder SystemUIServer ControlCenter; do
   killall "$app" >/dev/null 2>&1 || true
 done
