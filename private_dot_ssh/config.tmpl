@@ -1,0 +1,10 @@
+# Same line as the one colima adds by itself, so it does not write it twice
+Include {{ .chezmoi.homeDir }}/.config/colima/ssh_config
+
+# The passphrase is asked once, then kept in the macOS keychain
+Host github.com gitlab.com
+  IgnoreUnknown UseKeychain
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+  AddKeysToAgent yes
+  UseKeychain yes
