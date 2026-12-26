@@ -25,9 +25,6 @@ return {
   {
     "catppuccin/nvim",
     opts = {
-      integrations = {
-        native_lsp = { inlay_hints = { background = false } },
-      },
       custom_highlights = function(colors)
         return {
           LspInlayHint = { fg = colors.overlay0, bg = colors.none, style = { "italic" } },

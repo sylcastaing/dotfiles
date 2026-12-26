@@ -2,7 +2,8 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      -- Not "catppuccin": Neovim ships its own theme under that name, without the plugin highlights
+      colorscheme = "catppuccin-mocha",
     },
   },
 }
