@@ -21,8 +21,20 @@ gui:
       - "#f9e2af"
     authorColors:
       "*": "#b4befe"
+    branchColorPatterns:
+      "^feat/": "#a6e3a1"
+      "^fix/": "#f38ba8"
+      "^refactor/": "#fab387"
+      "^(main|master)$": "#89b4fa"
   nerdFontsVersion: "3"
   showFileIcons: true
+  sidePanelWidth: 0.4
+  showCommandLog: false
+  showRandomTip: false
+  showBottomLine: true
+  showDivergenceFromBaseBranch: arrowAndNumber
 git:
   diffRenderers:
-    - command: delta --dark --paging=never
+    - command: delta --dark --paging=never --line-numbers --side-by-side -w={{width}}
+os:
+  editPreset: nvim-remote
