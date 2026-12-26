@@ -4,3 +4,6 @@
 
 vim.opt.listchars = 'space:·,tab:->"'
 vim.opt.statuscolumn = "%s %{v:lnum} %{v:relnum} "
+
+-- Prettier only in projects with a Prettier config (see plugins/formatting.lua for oxfmt)
+vim.g.lazyvim_prettier_needs_config = true
