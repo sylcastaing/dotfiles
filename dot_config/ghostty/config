@@ -4,3 +4,6 @@ font-size = 12
 
 window-decoration = none
 
+# The window rarely divides into whole cells: split the leftover and color it like the nearest cells
+window-padding-balance = true
+window-padding-color = extend
