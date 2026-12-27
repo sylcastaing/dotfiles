@@ -33,8 +33,18 @@ local function resolve_print_width(config, cb)
   done(tonumber(text:match("printWidth[\"']?%s*:%s*(%d+)")))
 end
 
+local print_width_group = vim.api.nvim_create_augroup("print_width_colorcolumn", { clear = true })
+
+-- Window variables outlive the buffer: reset before the autocmd below sets the width of the new one
 vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter" }, {
-  group = vim.api.nvim_create_augroup("print_width_colorcolumn", { clear = true }),
+  group = print_width_group,
+  callback = function()
+    vim.w.print_width = nil
+  end,
+})
+
+vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter" }, {
+  group = print_width_group,
   pattern = { "*.ts", "*.tsx", "*.js", "*.jsx", "*.json", "*.jsonc" },
   callback = function(ev)
     local win = vim.api.nvim_get_current_win()
@@ -43,7 +53,7 @@ vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter" }, {
       local config = vim.fs.find(names, { path = dir, upward = true })[1]
       if config then
         resolve_print_width(config, function(width)
-          if width and vim.api.nvim_win_is_valid(win) then
+          if width and vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_buf(win) == ev.buf then
             vim.w[win].print_width = width
             vim.cmd.redraw()
           end
@@ -107,3 +117,5 @@ vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
   group = vim.api.nvim_create_augroup("print_width_hl", { clear = true }),
   callback = set_print_width_hl,
 })
+-- This module can load after both events above (nvim started without a file)
+set_print_width_hl()
