@@ -2,6 +2,7 @@
 # chezmoi passes the current settings.json on stdin and writes back what this prints.
 # The keys below win; the others (model, effortLevel...) stay as Claude Code left them.
 # Objects are merged, arrays are replaced.
+# Hook events written by Openbar stay out of this list, or they would be overwritten.
 set -e
 
 managed=$(cat <<'JSON'
@@ -43,61 +44,6 @@ managed=$(cat <<'JSON'
           {
             "type": "command",
             "command": "bash ~/.claude/hooks/worktree-remove.sh"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/sketchybar/plugins/agent-status\" hook claude",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/sketchybar/plugins/agent-status\" hook claude",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/sketchybar/plugins/agent-status\" hook claude",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/sketchybar/plugins/agent-status\" hook claude",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/sketchybar/plugins/agent-status\" hook claude",
-            "timeout": 5
           }
         ]
       }

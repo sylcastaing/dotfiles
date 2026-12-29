@@ -1,6 +1,7 @@
 tap "felixkratz/formulae"
 tap "joncrangle/tap"
 tap "nikitabobko/tap"
+tap "wrr-studio/openbar"
 
 # Shell
 brew "bat"
@@ -61,6 +62,7 @@ cask "ghostty"
 cask "jetbrains-toolbox"
 cask "logi-options+"
 cask "notion"
+cask "wrr-studio/openbar/openbar", trusted: true
 cask "postman"
 cask "raycast"
 cask "spotify"

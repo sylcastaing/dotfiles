@@ -33,6 +33,8 @@ chezmoi git -- remote set-url origin git@github.com:sylcastaing/dotfiles.git
 
 - `~/.config/fish/local.fish`: tokens and machine-specific variables, never synced
 - AeroSpace: allow it in System Settings > Privacy & Security > Accessibility
+- Openbar: open it and enable the Claude Code and Vibe integrations, it writes
+  their hooks itself
 - Raycast: set its hotkey to cmd+space, Spotlight no longer uses it
 - `colima start`, then `docker login <registry>`
 - `claude` and `vibe`: log in
